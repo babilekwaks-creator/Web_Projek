@@ -1,0 +1,23 @@
+%% Alur admin/petugas sebagai pengurus - Perpustakaan Digital
+flowchart TD
+    A([Mulai]) --> B[Login admin / petugas]
+    B --> C{Kredensial valid?}
+    C -->|Tidak: tampilkan pesan| B
+    C -->|Ya| D[Dashboard pengurus]
+    D --> E{Pilih menu}
+    E -->|Data buku| F[Kelola data buku]
+    F --> G[Isi form buku]
+    G --> H{Input & cover valid?}
+    H -->|Tidak: tampilkan error| G
+    H -->|Ya| I[Simpan buku + kategori]
+    I --> J[Tabel diperbarui]
+    J -->|kembali| E
+    E -->|Stok / hapus| K[Ubah stok cepat / hapus buku]
+    K -->|kembali| E
+    E -->|Pengguna| L[Tambah pengguna & pilih role]
+    L -->|kembali| E
+    E -->|Transaksi| M[Pantau transaksi]
+    M --> N[Saring laporan]
+    N --> O[Cetak laporan]
+    O -->|kembali| E
+    E -->|Keluar| P([Logout / selesai])
